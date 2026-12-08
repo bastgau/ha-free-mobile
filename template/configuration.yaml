@@ -13,7 +13,7 @@ scene: !include scenes.yaml
 logger:
   default: warning
   logs:
-    custom_components.free_mobile: debug
+    custom_components.free_mobile_sms: debug
     aiohttp_fast_zlib: error
     asyncio: error
     habluetooth.manager: critical

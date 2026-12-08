@@ -1,6 +1,6 @@
 {
-  "domain": "free_mobile",
-  "name": "Free Mobile",
+  "domain": "free_mobile_sms",
+  "name": "Free Mobile SMS",
   "codeowners": ["@bastgau"],
   "config_flow": true,
   "documentation": "https://github.com/bastgau/ha-free-mobile",

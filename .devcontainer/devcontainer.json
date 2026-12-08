@@ -1,5 +1,5 @@
 {
-  "name": "Free Mobile",
+  "name": "Free Mobile SMS",
   "dockerFile": "./Dockerfile",
   "features": {
     "ghcr.io/devcontainers/features/github-cli:1": {

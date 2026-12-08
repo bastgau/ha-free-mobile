@@ -17,7 +17,7 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.14",
 ]
-# Requirements of custom_components/free_mobile/manifest.json, for the tests and the linters.
+# Requirements of custom_components/free_mobile_sms/manifest.json, for the tests and the linters.
 dependencies = ["freesms==0.2.0"]
 
 [project.urls]
@@ -61,7 +61,7 @@ default-groups = ["homeassistant", "lint", "test"]
 target-version = "py313"
 line-length = 120
 indent-width = 4
-src = ["custom_components/free_mobile"]
+src = ["custom_components/free_mobile_sms"]
 # Home Assistant test scaffolding some repositories carry in tests/ (absent elsewhere, so harmless).
 exclude = ["tests/testing_config/*", "tests/typing.py"]
 
@@ -181,7 +181,7 @@ pythonpath = ["."]
 # `pytest` from VSCode or while iterating on one test is never gated.
 
 [tool.coverage.run]
-source = ["custom_components/free_mobile"]
+source = ["custom_components/free_mobile_sms"]
 # VSCode's Python Testing extension invokes pytest with its own --cov=.
 # argument, overriding `source` above. `omit` still applies afterwards, so
 # it keeps tests/ out of the coverage report regardless of how pytest-cov
@@ -215,5 +215,5 @@ todo_section = "forbidden"
 blank_lines_before_closing_quotes = 0
 
 [[tool.docstring-linter.overrides]]
-paths = ["custom_components/free_mobile/*.py"]
+paths = ["custom_components/free_mobile_sms/*.py"]
 summary_max_length = 120

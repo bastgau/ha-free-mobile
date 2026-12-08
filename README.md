@@ -1,4 +1,4 @@
-# Free Mobile
+# Free Mobile SMS
 
 [![Maintainer: bastgau](https://img.shields.io/badge/maintainer-bastgau-orange?logo=github&logoColor=%23959da5&labelColor=%232d333a)](https://github.com/bastgau)
 [![Made with Python](https://img.shields.io/badge/Made_with-Python-blue?style=flat&logo=python&logoColor=%23959da5&labelColor=%232d333a)](https://www.python.org/)
@@ -21,23 +21,23 @@ Free Mobile SMS notifications for Home Assistant
 3. Restart Home Assistant.
 4. Set up the integration using the UI (once it has a config flow):
 
-[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile)
+[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
 ### Manual Installation
 
 1. Download the integration files from the GitHub repository.
-2. Place the `free_mobile` folder in the `custom_components` directory of Home Assistant.
+2. Place the `free_mobile_sms` folder in the `custom_components` directory of Home Assistant.
 3. Restart Home Assistant.
 4. Set up the integration using the UI (once it has a config flow):
 
-[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile)
+[![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
 ## Configuration
 
-This integration replaces the Home Assistant core `free_mobile` integration (same domain, same `freesms` library). It has no YAML configuration: the core `notify` platform entries are not imported.
+This integration is a replacement for the Home Assistant core `free_mobile` integration, under its own domain `free_mobile_sms` so that both never conflict. It uses the same `freesms` library. It has no YAML configuration and does not import the core `notify` platform entries: remove them once the lines are set up here.
 
 1. In your Free Mobile subscriber area, enable the **Notifications par SMS** option and copy the API key it gives.
-2. In Home Assistant, **Settings > Devices & services > Add integration > Free Mobile**, then enter:
+2. In Home Assistant, **Settings > Devices & services > Add integration > Free Mobile SMS**, then enter:
    - **Name** (optional): name of the line in Home Assistant, the login by default.
    - **Login**: Free Mobile subscriber login of the line.
    - **API key**: the key from step 1.
