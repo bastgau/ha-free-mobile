@@ -51,6 +51,7 @@ class FreeMobileNotifyEntity(NotifyEntity):
     Attributes:
         _attr_has_entity_name (bool): The entity takes the name of its device.
         _attr_name (None): None, so that the entity is the main feature of the device.
+        _entry (FreeMobileConfigEntry): Config entry of the line.
         _client (FreeClient): Free Mobile SMS client of the line.
         _attr_unique_id (str): ID of the config entry.
         _attr_device_info (DeviceInfo): Service device of the line.
@@ -68,6 +69,7 @@ class FreeMobileNotifyEntity(NotifyEntity):
             client (FreeClient): Free Mobile SMS client of the line.
 
         """
+        self._entry = entry
         self._client = client
         self._attr_unique_id = entry.entry_id
         self._attr_device_info = DeviceInfo(
@@ -76,6 +78,22 @@ class FreeMobileNotifyEntity(NotifyEntity):
             manufacturer="Free Mobile",
             name=entry.title,
         )
+
+    @override
+    async def async_send_message(self, message: str, title: str | None = None) -> None:
+        """Send the message, and ask for a new API key when Free Mobile refuses the current one.
+
+        Args:
+            message (str): Text of the SMS.
+            title (str | None): Ignored: an SMS has no title.
+
+        """
+        try:
+            await super().async_send_message(message, title)
+        except HomeAssistantError as err:
+            if err.translation_key == ERRORS[HTTPStatus.FORBIDDEN]:
+                self._entry.async_start_reauth(self.hass)
+            raise
 
     @override
     def send_message(self, message: str, title: str | None = None) -> None:

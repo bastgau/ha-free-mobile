@@ -53,6 +53,8 @@ This integration is a replacement for the Home Assistant core `free_mobile` inte
 
 To change the name or the API key of a line, use **Reconfigure** on its entry. The login cannot change: add the other line as a new entry instead.
 
+When Free Mobile refuses the API key (HTTP 403), Home Assistant asks for a new one: open the **Reconfigure** notice of the entry in **Settings > Devices & services** and enter the key from the subscriber area.
+
 Free Mobile only sends SMS to the line that owns the login, so there is no recipient to set. An SMS has no title: the entity does not offer the title feature.
 
 ## Development
