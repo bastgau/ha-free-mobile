@@ -2,11 +2,12 @@
   "domain": "free_mobile",
   "name": "Free Mobile",
   "codeowners": ["@bastgau"],
-  "config_flow": false,
+  "config_flow": true,
   "documentation": "https://github.com/bastgau/ha-free-mobile",
   "integration_type": "service",
-  "iot_class": "cloud_polling",
+  "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/bastgau/ha-free-mobile/issues",
-  "requirements": [],
+  "loggers": ["freesms"],
+  "requirements": ["freesms==0.2.0"],
   "version": "0.0.0"
 }

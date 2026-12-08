@@ -17,7 +17,8 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.14",
 ]
-dependencies = []
+# Requirements of custom_components/free_mobile/manifest.json, for the tests and the linters.
+dependencies = ["freesms==0.2.0"]
 
 [project.urls]
 Homepage = "https://github.com/bastgau/ha-free-mobile"
