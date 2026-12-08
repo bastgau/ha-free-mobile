@@ -10,8 +10,8 @@ description: Free Mobile SMS notifications for Home Assistant
 github_owner: bastgau
 ha_minimum_version: 2026.11.0
 has_card: false
-integration_domain: free_mobile
-integration_name: Free Mobile
+integration_domain: free_mobile_sms
+integration_name: Free Mobile SMS
 python_requires: '>=3.14.2,<3.15'
 python_version: '3.14'
 repo_name: ha-free-mobile

@@ -13,7 +13,7 @@ from pytest_homeassistant.common import MockConfigEntry
 
 from homeassistant.const import CONF_ACCESS_TOKEN, CONF_USERNAME
 
-DOMAIN = "free_mobile"
+DOMAIN = "free_mobile_sms"
 USERNAME = "12345678"
 ACCESS_TOKEN = "secret-token"
 
@@ -32,14 +32,14 @@ def mock_config_entry() -> MockConfigEntry:
 @pytest.fixture
 def mock_setup_entry() -> Generator[AsyncMock]:
     """Skip the setup of the entry created by a config flow."""
-    with patch("custom_components.free_mobile.async_setup_entry", return_value=True) as mock:
+    with patch("custom_components.free_mobile_sms.async_setup_entry", return_value=True) as mock:
         yield mock
 
 
 @pytest.fixture
 def mock_free_client() -> Generator[MagicMock]:
     """Mock the freesms client: every SMS succeeds unless a test says otherwise."""
-    with patch("custom_components.free_mobile.FreeClient", autospec=True) as mock:
+    with patch("custom_components.free_mobile_sms.FreeClient", autospec=True) as mock:
         client = mock.return_value
         client.cls = mock
         client.send_sms.return_value = FreeResponse(200)

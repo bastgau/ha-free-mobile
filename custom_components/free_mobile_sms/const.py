@@ -2,4 +2,4 @@
 
 from typing import Final
 
-DOMAIN: Final = "free_mobile"
+DOMAIN: Final = "free_mobile_sms"

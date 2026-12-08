@@ -63,7 +63,7 @@ export default [
     // A card that is a near-verbatim copy of an upstream file keeps its legacy style as it is, so the style-only
     // rules are off for this one file (the card named after the integration; inert when there is none).
     // The correctness rules stay on.
-    files: ["custom_components/**/free-mobile-card.js"],
+    files: ["custom_components/**/free-mobile-sms-card.js"],
     rules: {
       eqeqeq: "off",
       "prefer-const": "off",
