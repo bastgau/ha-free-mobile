@@ -62,14 +62,14 @@ async def test_send_message(
 
 
 @pytest.mark.parametrize(
-    ("outcome", "translation_key"),
+    ("outcome", "translation_key", "reauth"),
     [
-        (FreeResponse(400), "missing_parameter"),
-        (FreeResponse(402), "too_many_sms"),
-        (FreeResponse(403), "access_denied"),
-        (FreeResponse(500), "server_error"),
-        (FreeResponse(418), "unexpected_status"),
-        (RequestsConnectionError(), "cannot_connect"),
+        (FreeResponse(400), "missing_parameter", False),
+        (FreeResponse(402), "too_many_sms", False),
+        (FreeResponse(403), "access_denied", True),
+        (FreeResponse(500), "server_error", False),
+        (FreeResponse(418), "unexpected_status", False),
+        (RequestsConnectionError(), "cannot_connect", False),
     ],
 )
 async def test_send_message_error(
@@ -77,8 +77,9 @@ async def test_send_message_error(
     mock_free_client: MagicMock,
     outcome: FreeResponse | Exception,
     translation_key: str,
+    reauth: bool,
 ) -> None:
-    """An error status or a network failure is raised with its translated message."""
+    """An error is raised with its translated message; a refused API key also starts a reauthentication."""
     if isinstance(outcome, Exception):
         mock_free_client.send_sms.side_effect = outcome
     else:
@@ -89,3 +90,6 @@ async def test_send_message_error(
 
     assert exc_info.value.translation_domain == DOMAIN
     assert exc_info.value.translation_key == translation_key
+    await hass.async_block_till_done()
+    flows = hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+    assert [flow["context"]["source"] for flow in flows] == (["reauth"] if reauth else [])

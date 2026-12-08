@@ -2,10 +2,21 @@
   "config": {
     "abort": {
       "already_configured": "Cette ligne Free Mobile est déjà configurée.",
+      "reauth_successful": "La réauthentification a réussi",
       "reconfigure_successful": "La reconfiguration a réussi",
       "unique_id_mismatch": "L'identifiant ne correspond pas à cette ligne. Ajoutez l'autre ligne comme une nouvelle entrée."
     },
     "step": {
+      "reauth_confirm": {
+        "data": {
+          "access_token": "Clé d'identification"
+        },
+        "data_description": {
+          "access_token": "Clé fournie par l'option Notifications par SMS, dans l'espace abonné Free Mobile."
+        },
+        "description": "Free Mobile a refusé la clé d'identification de {name}. Saisissez la nouvelle clé de votre espace abonné Free Mobile.",
+        "title": "Réauthentifier Free Mobile"
+      },
       "reconfigure": {
         "data": {
           "access_token": "Clé d'identification",

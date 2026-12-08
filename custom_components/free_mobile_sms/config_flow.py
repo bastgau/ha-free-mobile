@@ -1,5 +1,6 @@
 """Config flow for the Free Mobile integration."""
 
+from collections.abc import Mapping
 from typing import Any, override
 
 import probatio
@@ -20,6 +21,15 @@ STEP_USER_DATA_SCHEMA = probatio.Schema(
         probatio.Required(CONF_USERNAME): TextSelector(
             TextSelectorConfig(type=TextSelectorType.TEXT, autocomplete="username")
         ),
+        probatio.Required(probatio.Secret(CONF_ACCESS_TOKEN)): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
+        ),
+    }
+)
+
+
+STEP_REAUTH_DATA_SCHEMA = probatio.Schema(
+    {
         probatio.Required(probatio.Secret(CONF_ACCESS_TOKEN)): TextSelector(
             TextSelectorConfig(type=TextSelectorType.PASSWORD, autocomplete="current-password")
         ),
@@ -103,4 +113,37 @@ class FreeMobileConfigFlow(ConfigFlow, domain=DOMAIN):
                 STEP_USER_DATA_SCHEMA,
                 {CONF_NAME: entry.title, CONF_USERNAME: entry.data[CONF_USERNAME]},
             ),
+        )
+
+    async def async_step_reauth(self, entry_data: Mapping[str, Any]) -> ConfigFlowResult:
+        """Start the reauthentication when Free Mobile refuses the API key.
+
+        Args:
+            entry_data (Mapping[str, Any]): Data of the config entry.
+
+        Returns:
+            ConfigFlowResult: The form that asks for a new API key.
+
+        """
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
+        """Ask for a new API key.
+
+        Args:
+            user_input (dict[str, Any] | None): Values entered in the form, None before it is shown.
+
+        Returns:
+            ConfigFlowResult: The form, or an abort once the entry is updated.
+
+        """
+        entry = self._get_reauth_entry()
+
+        if user_input is not None:
+            return self.async_update_reload_and_abort(entry, data_updates=_clean(user_input))
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=STEP_REAUTH_DATA_SCHEMA,
+            description_placeholders={"name": entry.title},
         )

@@ -2,10 +2,21 @@
   "config": {
     "abort": {
       "already_configured": "This Free Mobile line is already configured.",
+      "reauth_successful": "Re-authentication was successful",
       "reconfigure_successful": "Re-configuration was successful",
       "unique_id_mismatch": "The login does not match this line. Add the other line as a new entry instead."
     },
     "step": {
+      "reauth_confirm": {
+        "data": {
+          "access_token": "API key"
+        },
+        "data_description": {
+          "access_token": "Key given by the SMS notifications option, in the Free Mobile subscriber area."
+        },
+        "description": "Free Mobile refused the API key of {name}. Enter the new key from your Free Mobile subscriber area.",
+        "title": "Re-authenticate Free Mobile"
+      },
       "reconfigure": {
         "data": {
           "access_token": "API key",
