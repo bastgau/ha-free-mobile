@@ -1,0 +1,59 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Cette ligne Free Mobile est déjà configurée.",
+      "reconfigure_successful": "La reconfiguration a réussi",
+      "unique_id_mismatch": "L'identifiant ne correspond pas à cette ligne. Ajoutez l'autre ligne comme une nouvelle entrée."
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "access_token": "Clé d'identification",
+          "name": "Nom",
+          "username": "Identifiant"
+        },
+        "data_description": {
+          "access_token": "Clé fournie par l'option Notifications par SMS, dans l'espace abonné Free Mobile.",
+          "name": "Nom de la ligne dans Home Assistant. Par défaut, l'identifiant.",
+          "username": "Identifiant d'abonné Free Mobile de la ligne."
+        },
+        "description": "Modifiez le nom ou la clé d'identification de cette ligne. L'identifiant ne peut pas changer.",
+        "title": "Reconfigurer Free Mobile"
+      },
+      "user": {
+        "data": {
+          "access_token": "Clé d'identification",
+          "name": "Nom",
+          "username": "Identifiant"
+        },
+        "data_description": {
+          "access_token": "Clé fournie par l'option Notifications par SMS, dans l'espace abonné Free Mobile.",
+          "name": "Nom de la ligne dans Home Assistant. Par défaut, l'identifiant.",
+          "username": "Identifiant d'abonné Free Mobile de la ligne."
+        },
+        "description": "Activez d'abord l'option Notifications par SMS dans votre espace abonné Free Mobile. Les SMS sont envoyés uniquement à cette ligne.",
+        "title": "Ajouter une ligne Free Mobile"
+      }
+    }
+  },
+  "exceptions": {
+    "access_denied": {
+      "message": "Free Mobile a refusé la requête : vérifiez l'identifiant et la clé d'identification."
+    },
+    "cannot_connect": {
+      "message": "Impossible de joindre l'API SMS de Free Mobile."
+    },
+    "missing_parameter": {
+      "message": "Free Mobile signale un paramètre manquant."
+    },
+    "server_error": {
+      "message": "Erreur du serveur Free Mobile, réessayez plus tard."
+    },
+    "too_many_sms": {
+      "message": "Trop de SMS envoyés en peu de temps, réessayez plus tard."
+    },
+    "unexpected_status": {
+      "message": "Free Mobile a répondu avec un code inattendu : {status}."
+    }
+  }
+}

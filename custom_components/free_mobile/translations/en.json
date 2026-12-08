@@ -1,0 +1,59 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This Free Mobile line is already configured.",
+      "reconfigure_successful": "Re-configuration was successful",
+      "unique_id_mismatch": "The login does not match this line. Add the other line as a new entry instead."
+    },
+    "step": {
+      "reconfigure": {
+        "data": {
+          "access_token": "API key",
+          "name": "Name",
+          "username": "Login"
+        },
+        "data_description": {
+          "access_token": "Key given by the SMS notifications option, in the Free Mobile subscriber area.",
+          "name": "Name of the line in Home Assistant. Defaults to the login.",
+          "username": "Free Mobile subscriber login of the line."
+        },
+        "description": "Change the name or the API key of this line. The login cannot change.",
+        "title": "Reconfigure Free Mobile"
+      },
+      "user": {
+        "data": {
+          "access_token": "API key",
+          "name": "Name",
+          "username": "Login"
+        },
+        "data_description": {
+          "access_token": "Key given by the SMS notifications option, in the Free Mobile subscriber area.",
+          "name": "Name of the line in Home Assistant. Defaults to the login.",
+          "username": "Free Mobile subscriber login of the line."
+        },
+        "description": "Enable the SMS notifications option in your Free Mobile subscriber area first. SMS are only sent to this line.",
+        "title": "Add a Free Mobile line"
+      }
+    }
+  },
+  "exceptions": {
+    "access_denied": {
+      "message": "Free Mobile refused the request: check the login and the API key."
+    },
+    "cannot_connect": {
+      "message": "Could not reach the Free Mobile SMS API."
+    },
+    "missing_parameter": {
+      "message": "Free Mobile reported a missing parameter."
+    },
+    "server_error": {
+      "message": "Free Mobile server error, try again later."
+    },
+    "too_many_sms": {
+      "message": "Too many SMS sent in a short time, try again later."
+    },
+    "unexpected_status": {
+      "message": "Free Mobile answered with an unexpected status code: {status}."
+    }
+  }
+}
