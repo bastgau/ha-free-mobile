@@ -8,6 +8,6 @@
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/bastgau/ha-free-mobile/issues",
   "loggers": ["freesms"],
-  "requirements": ["freesms==0.2.0"],
+  "requirements": ["freesms>=0.2.0"],
   "version": "0.0.0"
 }
