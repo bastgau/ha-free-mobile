@@ -34,7 +34,7 @@ Free Mobile SMS notifications for Home Assistant
 
 ## Configuration
 
-This integration is a replacement for the Home Assistant core `free_mobile` integration, under its own domain `free_mobile_sms` so that both never conflict. It uses the same `freesms` library. It has no YAML configuration and does not import the core `notify` platform entries: remove them once the lines are set up here.
+This integration is an alternative to the Home Assistant core `free_mobile` integration, under its own domain `free_mobile_sms` so that both never conflict. It uses the same `freesms` library, but where the core integration only offers a legacy `notify` service configured in YAML, this one is set up from the UI and provides a `notify` entity for each line. It has no YAML configuration and does not import the core `notify` platform entries: remove them once the lines are set up here.
 
 1. In your Free Mobile subscriber area, enable the **Notifications par SMS** option and copy the API key it gives.
 2. In Home Assistant, **Settings > Devices & services > Add integration > Free Mobile SMS**, then enter:
