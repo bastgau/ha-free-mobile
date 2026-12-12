@@ -1,5 +1,6 @@
 {
   "name": "Free Mobile SMS",
+  "country": "FR",
   "filename": "free_mobile_sms.zip",
   "hacs": "2.0.0",
   "hide_default_branch": true,
