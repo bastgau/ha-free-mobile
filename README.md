@@ -13,13 +13,13 @@ Free Mobile SMS notifications for Home Assistant
 
 ### Installation via HACS
 
-1. Add this repository as a custom repository to HACS:
+1. Add this repository as a custom repository to HACS (until it is listed in the HACS default store):
 
 [![Add Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-free-mobile&category=Integration)
 
 2. Use HACS to install the integration.
 3. Restart Home Assistant.
-4. Set up the integration using the UI (once it has a config flow):
+4. Set up the integration using the UI:
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
@@ -28,7 +28,7 @@ Free Mobile SMS notifications for Home Assistant
 1. Download the integration files from the GitHub repository.
 2. Place the `free_mobile_sms` folder in the `custom_components` directory of Home Assistant.
 3. Restart Home Assistant.
-4. Set up the integration using the UI (once it has a config flow):
+4. Set up the integration using the UI:
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
