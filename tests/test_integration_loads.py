@@ -1,4 +1,4 @@
-"""Check that Home Assistant finds the Free Mobile integration and imports it.
+"""Check that Home Assistant finds the Free Mobile SMS integration and imports it.
 
 A first test to start from, seeded once by the template: the repository owns it, edit it or delete it.
 """
@@ -6,7 +6,7 @@ A first test to start from, seeded once by the template: the repository owns it,
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
-DOMAIN = "free_mobile"
+DOMAIN = "free_mobile_sms"
 
 
 async def test_integration_loads(hass: HomeAssistant) -> None:

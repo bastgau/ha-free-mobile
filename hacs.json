@@ -1,6 +1,6 @@
 {
-  "name": "Free Mobile",
-  "filename": "free_mobile.zip",
+  "name": "Free Mobile SMS",
+  "filename": "free_mobile_sms.zip",
   "hacs": "2.0.0",
   "hide_default_branch": true,
   "homeassistant": "2026.11.0",

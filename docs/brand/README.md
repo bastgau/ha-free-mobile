@@ -1,7 +1,7 @@
 # Brand assets
 
 Sources and tooling for the integration's brand images. The images Home Assistant
-serves live in `custom_components/free_mobile/brand/` (PNG only); the SVG sources
+serves live in `custom_components/free_mobile_sms/brand/` (PNG only); the SVG sources
 of the chosen design live in `docs/brand/source/`.
 
 - `render.cjs` — SVG → PNG set (`NODE_PATH=$(npm root -g) node render.cjs <dir>`, needs Playwright).

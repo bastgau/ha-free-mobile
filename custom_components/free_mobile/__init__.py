@@ -1,7 +1,0 @@
-"""The Free Mobile integration.
-
-A minimal skeleton, seeded once by the template: the repository owns it from here on.
-Add the setup code (a config flow, platforms) here and in the modules next to it.
-"""
-
-DOMAIN = "free_mobile"
