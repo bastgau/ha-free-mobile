@@ -57,6 +57,9 @@
     "missing_parameter": {
       "message": "Free Mobile reported a missing parameter."
     },
+    "only_refused_emojis": {
+      "message": "The message only holds emojis that Free Mobile does not accept."
+    },
     "server_error": {
       "message": "Free Mobile server error, try again later."
     },

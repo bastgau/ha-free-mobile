@@ -1,6 +1,7 @@
 """Free Mobile notify entity."""
 
 from http import HTTPStatus
+import logging
 from typing import TYPE_CHECKING, cast, override
 
 from freesms import FreeClient
@@ -14,9 +15,12 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import FreeMobileConfigEntry
 from .const import DOMAIN
+from .emojis import remove_refused_emojis
 
 if TYPE_CHECKING:
     from freesms import FreeResponse
+
+_LOGGER = logging.getLogger(__name__)
 
 PARALLEL_UPDATES = 1
 
@@ -97,16 +101,24 @@ class FreeMobileNotifyEntity(NotifyEntity):
 
     @override
     def send_message(self, message: str, title: str | None = None) -> None:
-        """Send the message as an SMS.
+        """Send the message as an SMS, without the emojis that Free Mobile refuses.
 
         Args:
             message (str): Text of the SMS.
             title (str | None): Ignored: an SMS has no title.
 
         Raises:
-            HomeAssistantError: The API cannot be reached or refuses the message.
+            HomeAssistantError: Only refused emojis, or the API cannot be reached or refuses the message.
 
         """
+        message, removed = remove_refused_emojis(message)
+        if removed:
+            _LOGGER.warning(
+                "Free Mobile does not accept these emojis, they were removed from the SMS: %s", " ".join(removed)
+            )
+            if not message.strip():
+                raise HomeAssistantError(translation_domain=DOMAIN, translation_key="only_refused_emojis")
+
         try:
             response: FreeResponse = self._client.send_sms(message, timeout=10)  # pyright: ignore[reportUnknownMemberType]
         except RequestException as err:
