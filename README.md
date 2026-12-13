@@ -57,6 +57,8 @@ When Free Mobile refuses the API key (HTTP 403), Home Assistant asks for a new o
 
 Free Mobile only sends SMS to the line that owns the login, so there is no recipient to set. An SMS has no title: the entity does not offer the title feature.
 
+Free Mobile only accepts some emojis: those of the Miscellaneous Symbols and Dingbats blocks (☀️ ✅ ❌ ⚠️ ❤️ ✨ ☎️ ✉️…), ©️ ®️ ™️ ℹ️ ‼️ ⁉️ and the keycaps (1️⃣ #️⃣). The other emojis (😀 🔥 🚨 ⭐ ⏰ flags…) are removed from the SMS before it is sent, with a warning in the log that names them; a message made only of such emojis is not sent.
+
 ## Development
 
 The repository comes with a devcontainer: open it in VS Code and choose "Reopen in Container". Then:

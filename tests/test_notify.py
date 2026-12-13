@@ -30,12 +30,12 @@ async def setup_integration(
     await hass.async_block_till_done()
 
 
-async def send(hass: HomeAssistant) -> None:
-    """Call notify.send_message on the entity of the line."""
+async def send(hass: HomeAssistant, message: str = "Hello") -> None:
+    """Call notify.send_message on the entity of the line with the given message."""
     await hass.services.async_call(
         NOTIFY_DOMAIN,
         SERVICE_SEND_MESSAGE,
-        {ATTR_ENTITY_ID: ENTITY_ID, ATTR_MESSAGE: "Hello"},
+        {ATTR_ENTITY_ID: ENTITY_ID, ATTR_MESSAGE: message},
         blocking=True,
     )
 
@@ -59,6 +59,28 @@ async def test_send_message(
     state = hass.states.get(ENTITY_ID)
     assert state is not None
     assert state.state != STATE_UNKNOWN
+
+
+async def test_send_message_removes_refused_emojis(
+    hass: HomeAssistant,
+    mock_free_client: MagicMock,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """The emojis that Free Mobile refuses are removed from the SMS, with a warning that names them."""
+    await send(hass, "Alarme 🚨 ✅")
+
+    mock_free_client.send_sms.assert_called_once_with("Alarme  ✅", timeout=10)
+    assert "they were removed from the SMS: 🚨" in caplog.text
+
+
+async def test_send_message_only_refused_emojis(hass: HomeAssistant, mock_free_client: MagicMock) -> None:
+    """A message left empty once the refused emojis are removed is not sent."""
+    with pytest.raises(HomeAssistantError) as exc_info:
+        await send(hass, "🚨 🔥")
+
+    assert exc_info.value.translation_domain == DOMAIN
+    assert exc_info.value.translation_key == "only_refused_emojis"
+    mock_free_client.send_sms.assert_not_called()
 
 
 @pytest.mark.parametrize(
