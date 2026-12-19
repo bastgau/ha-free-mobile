@@ -11,15 +11,15 @@ Free Mobile SMS notifications for Home Assistant
 
 ## Installation
 
-### Installation via HACS
+### Installation via Home Assistant Marketplace
 
-1. Add this repository as a custom repository to HACS:
+1. Add this repository as a custom repository to Marketplace (until it is listed in the Marketplace default store):
 
 [![Add Repository](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=bastgau&repository=ha-free-mobile&category=Integration)
 
-2. Use HACS to install the integration.
+2. Use Marketplace to install the integration.
 3. Restart Home Assistant.
-4. Set up the integration using the UI (once it has a config flow):
+4. Set up the integration using the UI:
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
@@ -28,13 +28,13 @@ Free Mobile SMS notifications for Home Assistant
 1. Download the integration files from the GitHub repository.
 2. Place the `free_mobile_sms` folder in the `custom_components` directory of Home Assistant.
 3. Restart Home Assistant.
-4. Set up the integration using the UI (once it has a config flow):
+4. Set up the integration using the UI:
 
 [![Add Integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=free_mobile_sms)
 
 ## Configuration
 
-This integration is a replacement for the Home Assistant core `free_mobile` integration, under its own domain `free_mobile_sms` so that both never conflict. It uses the same `freesms` library. It has no YAML configuration and does not import the core `notify` platform entries: remove them once the lines are set up here.
+This integration is an alternative to the Home Assistant core `free_mobile` integration, under its own domain `free_mobile_sms` so that both never conflict. It uses the same `freesms` library, but where the core integration only offers a legacy `notify` service configured in YAML, this one is set up from the UI and provides a `notify` entity for each line. It has no YAML configuration and does not import the core `notify` platform entries: remove them once the lines are set up here.
 
 1. In your Free Mobile subscriber area, enable the **Notifications par SMS** option and copy the API key it gives.
 2. In Home Assistant, **Settings > Devices & services > Add integration > Free Mobile SMS**, then enter:
@@ -56,6 +56,8 @@ To change the name or the API key of a line, use **Reconfigure** on its entry. T
 When Free Mobile refuses the API key (HTTP 403), Home Assistant asks for a new one: open the **Reconfigure** notice of the entry in **Settings > Devices & services** and enter the key from the subscriber area.
 
 Free Mobile only sends SMS to the line that owns the login, so there is no recipient to set. An SMS has no title: the entity does not offer the title feature.
+
+Free Mobile only accepts some emojis: those of the Miscellaneous Symbols and Dingbats blocks (☀️ ✅ ❌ ⚠️ ❤️ ✨ ☎️ ✉️…), ©️ ®️ ™️ ℹ️ ‼️ ⁉️ and the keycaps (1️⃣ #️⃣). The other emojis (😀 🔥 🚨 ⭐ ⏰ flags…) are removed from the SMS before it is sent, with a warning in the log that names them; a message made only of such emojis is not sent.
 
 ## Development
 

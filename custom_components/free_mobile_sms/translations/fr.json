@@ -57,6 +57,9 @@
     "missing_parameter": {
       "message": "Free Mobile signale un paramètre manquant."
     },
+    "only_refused_emojis": {
+      "message": "Le message ne contient que des émoticônes que Free Mobile n'accepte pas."
+    },
     "server_error": {
       "message": "Erreur du serveur Free Mobile, réessayez plus tard."
     },

@@ -14,6 +14,8 @@ The line above imports the context shared by every integration of the `ha-dev-en
 
 ## Pitfalls of the data source
 
+- The SMS API refuses most emojis and Free Mobile documents none of the accepted characters. `emojis.py` removes the emojis outside the list that github.com/Zarcross-dev/freemobile-api reports as tested (Miscellaneous Symbols, Dingbats, ©️ ®️ ™️ ℹ️ ‼️ ⁉️, keycaps), and the notify entity logs a warning naming them.
+
 <!-- What is surprising in its data or behaviour: time zones, missing fields, language of the values, errors that look like successes. -->
 
 ## Fixed decisions
