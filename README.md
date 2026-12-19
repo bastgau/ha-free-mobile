@@ -11,7 +11,7 @@ Free Mobile SMS notifications for Home Assistant
 
 ## Installation
 
-### Installation via la Marketplace
+### Installation via Home Assistant Marketplace
 
 1. Add this repository as a custom repository to Marketplace (until it is listed in the Marketplace default store):
 
