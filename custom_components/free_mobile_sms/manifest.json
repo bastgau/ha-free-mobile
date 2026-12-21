@@ -1,6 +1,7 @@
 {
   "domain": "free_mobile_sms",
   "name": "Free Mobile SMS",
+  "categories": ["messaging_notifications.email_sms_calls"],
   "codeowners": ["@bastgau"],
   "config_flow": true,
   "documentation": "https://github.com/bastgau/ha-free-mobile",
